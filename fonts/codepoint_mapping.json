@@ -1,0 +1,125 @@
+{
+  "release": "Official 2027 Production Release v1.0.0 — 100% Devanagari Edition",
+  "family": "Deodhai BDAI",
+  "version": "1.0.0",
+  "release_year": 2027,
+  "encoding": "100% Devanagari Unicode (U+0900-U+097F, 104 codepoints — 100% Hind parity) + BDAI PUA",
+  "bengali_codepoints": 0,
+  "bcp47_locale": "brx-Deva",
+  "organization": "Bodo Digital Archive Initiative (BDAI Organization)",
+  "designer": "Anjay Daimary",
+  "polish_included_in_v1_0_0": [
+    "Distinct standalone ऍ (U+090D, Shift+1) & ऑ (U+0911, Shift+\\) with overhead hollow diamond-oval mark",
+    "100% Hind Devanagari character parity: added ॐ (U+0950), ॰ (U+0970), ॢ (U+0962), ॣ (U+0963)",
+    "OpenType `pres` wide-conjunct i-kar (m02_i.wide) centering over half-form clusters (स्ति, स्थि, न्दि, म्पि, ब्यावि)",
+    "Complete Dual-Mode Standard Devanagari INSCRIPT + Phonetic Typing Kit bundled with v1.0.0 fonts"
+  ],
+  "opentype": {
+    "scripts": [
+      "dev2",
+      "deva",
+      "DFLT"
+    ],
+    "gsub": [
+      "nukt",
+      "akhn",
+      "rphf",
+      "blwf",
+      "vatu",
+      "half",
+      "pres"
+    ],
+    "gpos": [
+      "abvm",
+      "blwm",
+      "mark",
+      "mkmk"
+    ]
+  },
+  "styles": [
+    {
+      "file": "DeodhaiBDAI-Thin",
+      "subfamily": "Thin",
+      "weight": 100,
+      "width": "Normal"
+    },
+    {
+      "file": "DeodhaiBDAI-Light",
+      "subfamily": "Light",
+      "weight": 300,
+      "width": "Normal"
+    },
+    {
+      "file": "DeodhaiBDAI-Regular",
+      "subfamily": "Regular",
+      "weight": 400,
+      "width": "Normal"
+    },
+    {
+      "file": "DeodhaiBDAI-Italic",
+      "subfamily": "Italic",
+      "weight": 400,
+      "width": "Italic (11 deg)"
+    },
+    {
+      "file": "DeodhaiBDAI-Medium",
+      "subfamily": "Medium",
+      "weight": 500,
+      "width": "Normal"
+    },
+    {
+      "file": "DeodhaiBDAI-SemiBold",
+      "subfamily": "SemiBold",
+      "weight": 600,
+      "width": "Normal"
+    },
+    {
+      "file": "DeodhaiBDAI-Bold",
+      "subfamily": "Bold",
+      "weight": 700,
+      "width": "Normal"
+    },
+    {
+      "file": "DeodhaiBDAI-BoldItalic",
+      "subfamily": "Bold Italic",
+      "weight": 700,
+      "width": "Italic (11 deg)"
+    },
+    {
+      "file": "DeodhaiBDAI-ExtraBold",
+      "subfamily": "ExtraBold",
+      "weight": 800,
+      "width": "Normal"
+    },
+    {
+      "file": "DeodhaiBDAI-Black",
+      "subfamily": "Black",
+      "weight": 900,
+      "width": "Normal"
+    },
+    {
+      "file": "DeodhaiBDAI-Condensed",
+      "subfamily": "Condensed",
+      "weight": 400,
+      "width": "Condensed (80%)"
+    },
+    {
+      "file": "DeodhaiBDAI-Expanded",
+      "subfamily": "Expanded",
+      "weight": 400,
+      "width": "Expanded (118%)"
+    },
+    {
+      "file": "DeodhaiBDAI-Mono",
+      "subfamily": "Mono",
+      "weight": 400,
+      "width": "Monospace (1280u)"
+    },
+    {
+      "file": "DeodhaiBDAI-DisplayOutline",
+      "subfamily": "Display Outline",
+      "weight": 400,
+      "width": "Hollow Outline"
+    }
+  ]
+}

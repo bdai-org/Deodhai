@@ -1,0 +1,24 @@
+{
+    "editor.fontFamily": "'Deodhai BDAI Mono', 'Consolas', monospace",
+    "editor.fontSize": 17,
+    "editor.lineHeight": 1.65,
+    "editor.fontLigatures": true,
+    "files.encoding": "utf8",
+    "files.autoGuessEncoding": false,
+    "editor.unicodeHighlight.nonBasicASCII": false,
+    "editor.unicodeHighlight.ambiguousCharacters": false,
+    "editor.unicodeHighlight.invisibleCharacters": false,
+    "terminal.integrated.fontFamily": "'Consolas', 'Deodhai BDAI Mono', monospace",
+    "terminal.integrated.fontSize": 15,
+    "terminal.integrated.lineHeight": 1.35,
+    "[plaintext]": {
+        "editor.fontFamily": "'Deodhai BDAI', 'Segoe UI', sans-serif",
+        "editor.fontSize": 19,
+        "editor.lineHeight": 1.7
+    },
+    "[markdown]": {
+        "editor.fontFamily": "'Deodhai BDAI', 'Segoe UI', sans-serif",
+        "editor.fontSize": 18,
+        "editor.lineHeight": 1.7
+    }
+}

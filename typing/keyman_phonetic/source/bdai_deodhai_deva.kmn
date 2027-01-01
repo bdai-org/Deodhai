@@ -1,0 +1,166 @@
+c ====================================================================
+c Deodhai BDAI Devanagari Phonetic Keyboard (v1.0.0 — 2027 Production)
+c Organization : Bodo Digital Archive Initiative (BDAI Organization)
+c Author       : Anjay Daimary
+c Encoding     : 100% Devanagari Unicode (U+0900-U+097F, BCP-47 brx-Deva)
+c Target Font  : Deodhai BDAI v1.0 (dev2/deva 14-Style Suite)
+c ====================================================================
+
+store(&VERSION) '15.0'
+store(&NAME) 'Deodhai BDAI Devanagari Phonetic'
+store(&COPYRIGHT) 'Copyright (c) 2027 Bodo Digital Archive Initiative (BDAI Organization)'
+store(&KEYBOARDVERSION) '1.0.0'
+store(&TARGETS) 'windows macosx linux web'
+store(&VISUALKEYBOARD) 'bdai_deodhai_deva.kvks'
+store(&BITMAP) 'bdai_deodhai_deva.ico'
+store(&MESSAGE) 'Ancient Bodo Deodhai Script (100% Devanagari Unicode) Keyboard by Anjay Daimary (BDAI)'
+
+begin Unicode > use(main)
+
+store(cons) \
+  U+0915 U+0916 U+0917 U+0918 U+0919 \
+  U+091A U+091B U+091C U+091D U+091E \
+  U+091F U+0920 U+0921 U+0922 U+0923 \
+  U+0924 U+0925 U+0926 U+0927 U+0928 \
+  U+092A U+092B U+092C U+092D U+092E \
+  U+092F U+0930 U+0932 U+0935 U+0936 U+0937 U+0938 U+0939 \
+  U+095C U+095D U+095F
+
+group(main) using keys
+
+c --- 1. BACKTICK (`) ESCAPE ---
++ '`' > dk(ext)
+any(cons) dk(ext) + 'r' > index(cons, 1) U+0943
+dk(ext) + 'r' > U+090B
+dk(ext) + 'l' > U+090C
+dk(ext) + 't' > U+093D
+dk(ext) + 'n' > U+091E
+dk(ext) + '1' > U+0960
+dk(ext) + '2' > U+0961
+dk(ext) + '3' > U+0972
+dk(ext) + '4' > U+E00F
+dk(ext) + 'a' > U+0905
+dk(ext) + 'A' > U+0906
+dk(ext) + 'i' > U+0907
+dk(ext) + 'I' > U+0908
+dk(ext) + 'u' > U+0909
+dk(ext) + 'U' > U+090A
+dk(ext) + 'e' > U+090F
+dk(ext) + 'o' > U+0913
+dk(ext) + 'O' > U+0949
+dk(ext) + '.' > '.'
+dk(ext) + '`' > '`'
+
+c --- 2. CONSONANT DIGRAPHS & TRIGRAPHS ---
+U+0915 U+0938 + 'h' > U+0915 U+094D U+0937
+U+0915 + 'h' > U+0916
+U+0917 + 'h' > U+0918
+U+0928 + 'g' > U+0919
+U+0923 + 'g' > U+0902
+U+091A + 'h' > U+091B
+U+091C + 'h' > U+091D
+U+0923 + 'y' > U+091E
+U+091F + 'h' > U+0920
+U+0921 + 'h' > U+0922
+U+0924 + 'h' > U+0925
+U+0926 + 'h' > U+0927
+U+092A + 'h' > U+092B
+U+092C + 'h' > U+092D
+U+0938 + 'h' > U+0936
+U+095C + 'h' > U+095D
+U+092F + 'y' > U+095F
+
+c --- 3. MATRA UPGRADES ---
+U+093E + 'a' > U+093E
+U+093E + 'i' > U+0948
+U+093E + 'u' > U+094C
+U+093F + 'i' > U+0940
+U+0941 + 'u' > U+0942
+U+094D + 'R' > U+0943
+
+c --- 4. CONTEXT-SENSITIVE MATRAS AFTER CONSONANT ---
+any(cons) + 'a' > context U+093E
+any(cons) + 'A' > context U+093E
+any(cons) + 'i' > context U+093F
+any(cons) + 'I' > context U+0940
+any(cons) + 'u' > context U+0941
+any(cons) + 'U' > context U+0942
+any(cons) + 'e' > context U+0947
+any(cons) + 'E' > context U+0948
+any(cons) + 'o' > context U+094B
+any(cons) + 'O' > context U+094C
+any(cons) + 'w' > context U+0945
+any(cons) + 'W' > context U+0945
+any(cons) + '/' > context U+094D
+any(cons) + 'q' > context U+094D
+
+c --- 5. INDEPENDENT VOWEL DIGRAPHS ---
+U+0905 + 'a' > U+0906
+U+0905 + 'i' > U+0910
+U+0905 + 'u' > U+0914
+U+0907 + 'i' > U+0908
+U+0909 + 'u' > U+090A
+
+c --- 6. INDEPENDENT VOWELS ---
++ 'a' > U+0905
++ 'A' > U+0906
++ 'i' > U+0907
++ 'I' > U+0908
++ 'u' > U+0909
++ 'U' > U+090A
++ 'e' > U+090F
++ 'E' > U+0910
++ 'o' > U+0913
++ 'O' > U+0914
++ 'w' > U+0905 U+0945
++ 'W' > U+0945
+
+c --- 7. BASE CONSONANTS ---
++ 'k' > U+0915
++ 'K' > U+0916
++ 'g' > U+0917
++ 'G' > U+0918
++ 'c' > U+091A
++ 'C' > U+091B
++ 'j' > U+091C
++ 'z' > U+091C
++ 'Z' > U+091D
++ 'J' > U+091E
++ 'T' > U+091F
++ 'D' > U+0921
++ 'N' > U+0923
++ 't' > U+0924
++ 'd' > U+0926
++ 'n' > U+0928
++ 'p' > U+092A
++ 'P' > U+092B
++ 'f' > U+092B
++ 'F' > U+092B
++ 'b' > U+092C
++ 'B' > U+092D
++ 'V' > U+092D
++ 'm' > U+092E
++ 'y' > U+092F
++ 'Y' > U+095F
++ 'r' > U+0930
++ 'R' > U+095C
++ 'l' > U+0932
++ 'L' > U+090C
++ 'v' > U+0935
++ 'S' > U+0937
++ 's' > U+0938
++ 'h' > U+0939
++ 'H' > U+0903
++ 'x' > U+0915 U+094D U+0937
++ 'X' > U+0915 U+094D U+0937
+
+c --- 8. MODIFIERS & PUNCTUATION ---
++ 'M' > U+0902
++ ':' > U+0903
++ '^' > U+0901
++ 'Q' > U+093D
++ 'q' > U+094D
++ '/' > U+094D
+U+0965 + '.' > '...'
+U+0964 + '.' > U+0965
++ '.' > U+0964

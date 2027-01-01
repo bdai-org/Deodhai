@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<KeymanDeveloperProject>
+  <Options><BuildPath>$PROJECTPATH\build</BuildPath><CompilerWarningsAsErrors>False</CompilerWarningsAsErrors><WarnDeprecatedCode>True</WarnDeprecatedCode><CheckFilenameConventions>True</CheckFilenameConventions><ProjectType>keyboard</ProjectType></Options>
+  <Files>
+    <File><ID>id_ins_kmn</ID><Filename>bdai_deodhai_inscript.kmn</Filename><Filepath>source\bdai_deodhai_inscript.kmn</Filepath><FileVersion>1.1.0</FileVersion><FileType>.kmn</FileType><Details><Name>Deodhai BDAI INSCRIPT</Name><Copyright>Copyright (c) 2027 BDAI Organization</Copyright></Details></File>
+    <File><ID>id_ins_kps</ID><Filename>bdai_deodhai_inscript.kps</Filename><Filepath>source\bdai_deodhai_inscript.kps</Filepath><FileVersion>1.1.0</FileVersion><FileType>.kps</FileType><Details><Name>Deodhai BDAI INSCRIPT</Name><Copyright>Copyright (c) 2027 BDAI Organization</Copyright><Version>1.1.0</Version></Details></File>
+  </Files>
+</KeymanDeveloperProject>

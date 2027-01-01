@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Deodhai BDAI — Standard Devanagari INSCRIPT Live Tester (v1.1)</title>
+<style>
+@font-face{font-family:'Deodhai BDAI';src:url('../fonts/woff2/DeodhaiBDAI-Regular.woff2') format('woff2'),url('../fonts/ttf/DeodhaiBDAI-Regular.ttf') format('truetype');}
+@font-face{font-family:'Deodhai BDAI Mono';src:url('../fonts/woff2/DeodhaiBDAI-Mono.woff2') format('woff2'),url('../fonts/ttf/DeodhaiBDAI-Mono.ttf') format('truetype');}
+body{margin:0;padding:24px;background:#f7f5f0;color:#18181b;font-family:'Segoe UI',system-ui,sans-serif;}
+.w{max-width:1100px;margin:0 auto;} .c{background:#fff;border:1px solid #dfd8cc;border-radius:10px;padding:18px 22px;margin-bottom:14px;}
+h1{margin:0 0 6px;font-size:22px;color:#7a2e1d;}
+textarea{width:100%;min-height:120px;padding:14px;font-size:34px;line-height:1.7;font-family:'Deodhai BDAI',sans-serif;border:1px solid #d5cdc0;border-radius:8px;box-sizing:border-box;}
+.kbd{display:flex;flex-direction:column;gap:5px;margin-top:10px;} .krow{display:flex;gap:4px;flex-wrap:wrap;}
+.key{min-width:58px;padding:5px 6px;border:1px solid #d5cdc0;border-radius:6px;background:#faf8f4;cursor:pointer;text-align:center;font-size:11px;}
+.key:hover{background:#efe7da;border-color:#7a2e1d;}
+.key .top{display:flex;justify-content:space-between;color:#777;font-size:10px;}
+.key .val{font-family:'Deodhai BDAI',sans-serif;font-size:20px;color:#18181b;line-height:1.35;}
+.raw{font-family:'Nirmala UI','Noto Sans Devanagari',sans-serif;font-size:19px;background:#faf8f4;padding:10px 14px;border-radius:6px;border:1px dashed #d5cdc0;margin-top:10px;}
+button.btn{padding:6px 12px;border:1px solid #d5cdc0;background:#f3eee4;border-radius:6px;cursor:pointer;font-size:12px;margin-right:6px;}
+button.on{background:#28587b;color:#fff;border-color:#28587b;}
+</style></head><body><div class="w">
+<div class="c"><h1>Deodhai BDAI — Standard Devanagari INSCRIPT Live Tester (v1.1)</h1>
+<p style="margin:0;color:#666;font-size:13px;">Matches official Windows <strong>Hindi Traditional / Bodo INSCRIPT</strong> key-for-key: <code>a</code>=ो, <code>A</code>=ओ, <code>b</code>=व, <code>e</code>=ा, <code>E</code>=आ, <code>d</code>=्, <code>D</code>=अ, <code>k</code>=क, <code>Shift+2</code>=ॅ (Bodo w-kar), <code>&gt;</code>=।, <code>&gt;&gt;</code>=॥.</p></div>
+<div class="c">
+<textarea id="ed" placeholder="Type with standard Devanagari INSCRIPT keys here (try: capex -> मोजां, yd/eb -> ब्याव, kdje -> क्रा, majdia -> सोर्गो)...">मोजां ब्याव क्रा सोर्गो स्वर्ग खुलुमबाय देओधाइ 1234567890 ।</textarea>
+<div style="margin-top:10px;">
+  <button id="tbtn" class="btn on" onclick="en=!en;this.textContent=en?'INSCRIPT: ON':'INSCRIPT: OFF';this.classList.toggle('on',en);">INSCRIPT: ON</button>
+  <button class="btn" onclick="navigator.clipboard.writeText(ed.value)">Copy Devanagari Text</button>
+  <button class="btn" onclick="ed.value='';sync()">Clear</button>
+</div>
+<div class="raw"><strong>Standard Devanagari Unicode:</strong> <span id="raw"></span></div>
+<div class="kbd" id="kbd"></div>
+</div></div>
+<script>
+const MAP = {'`':'\u094A','~':'\u0912','!':'\u090D','@':'\u0945','#':'\u094D\u0930','$':'\u0930\u094D','%':'\u091C\u094D\u091E','^':'\u0924\u094D\u0930','&':'\u0915\u094D\u0937','*':'\u0936\u094D\u0930','_':'\u0903','=':'\u0943','+':'\u090B','q':'\u094C','Q':'\u0914','w':'\u0948','W':'\u0910','e':'\u093E','E':'\u0906','r':'\u0940','R':'\u0908','t':'\u0942','T':'\u090A','y':'\u092C','Y':'\u092D','u':'\u0939','U':'\u0919','i':'\u0917','I':'\u0918','o':'\u0926','O':'\u0927','p':'\u091C','P':'\u091D','[':'\u0921','{':'\u0922',']':'\u093C','}':'\u091E','\\':'\u0949','|':'\u0911','a':'\u094B','A':'\u0913','s':'\u0947','S':'\u090F','d':'\u094D','D':'\u0905','f':'\u093F','F':'\u0907','g':'\u0941','G':'\u0909','h':'\u092A','H':'\u092B','j':'\u0930','J':'\u0931','k':'\u0915','K':'\u0916','l':'\u0924','L':'\u0925',';':'\u091A',':':'\u091B',"'":'\u091F','"':'\u0920','z':'\u0946','Z':'\u090E','x':'\u0902','X':'\u0901','c':'\u092E','C':'\u0923','v':'\u0928','V':'\u0929','b':'\u0935','B':'\u0934','n':'\u0932','N':'\u0933','m':'\u0938','M':'\u0936','<':'\u0937','>':'\u0964','/':'\u092F','?':'\u095F'};
+const ed=document.getElementById('ed'), raw=document.getElementById('raw'); let en=true, lastDanda=false;
+function sync(){ raw.textContent=ed.value; } ed.addEventListener('input',sync); sync();
+function ins(s,rep=0){ const a=Math.max(0,ed.selectionStart-rep),b=ed.selectionEnd; ed.value=ed.value.slice(0,a)+s+ed.value.slice(b); ed.selectionStart=ed.selectionEnd=a+s.length; sync(); ed.focus(); }
+ed.addEventListener('keydown',ev=>{
+  if(!en||ev.ctrlKey||ev.altKey||ev.metaKey||ev.key.length>1){lastDanda=false;return;}
+  if(ev.key==='>'&&lastDanda){ev.preventDefault();ins('\u0965',1);lastDanda=false;return;}
+  if(MAP[ev.key]){ev.preventDefault();ins(MAP[ev.key]);lastDanda=(ev.key==='>');} else lastDanda=false;
+});
+const rows=[
+  [['q','Q'],['w','W'],['e','E'],['r','R'],['t','T'],['y','Y'],['u','U'],['i','I'],['o','O'],['p','P'],['[','{'],[']','}'],['\\','|']],
+  [['a','A'],['s','S'],['d','D'],['f','F'],['g','G'],['h','H'],['j','J'],['k','K'],['l','L'],[';',':'],["'",'"']],
+  [['z','Z'],['x','X'],['c','C'],['v','V'],['b','B'],['n','N'],['m','M'],[',','<'],['.','>'],['/','?']]
+];
+const kbd=document.getElementById('kbd');
+rows.forEach(r=>{
+  const d=document.createElement('div'); d.className='krow';
+  r.forEach(([lo,hi])=>{
+    const el=document.createElement('div'); el.className='key';
+    el.innerHTML=`<div class="top"><span>${lo}</span><span>${MAP[hi]||hi}</span></div><div class="val">${MAP[lo]||lo}</div>`;
+    el.onclick=ev=>ins(ev.shiftKey?(MAP[hi]||hi):(MAP[lo]||lo));
+    d.appendChild(el);
+  }); kbd.appendChild(d);
+});
+</script></body></html>

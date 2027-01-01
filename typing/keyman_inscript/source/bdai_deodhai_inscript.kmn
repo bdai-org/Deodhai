@@ -1,0 +1,111 @@
+c ====================================================================
+c Deodhai BDAI Standard Devanagari INSCRIPT Keyboard (v1.1.0 — 2027)
+c 100% Standard BIS / Windows Devanagari INSCRIPT (a=ो A=ओ, b=व, e=ा E=आ)
+c Organization : Bodo Digital Archive Initiative (BDAI Organization)
+c Author       : Anjay Daimary
+c ====================================================================
+
+store(&VERSION) '15.0'
+store(&NAME) 'Deodhai BDAI INSCRIPT'
+store(&COPYRIGHT) 'Copyright (c) 2027 Bodo Digital Archive Initiative (BDAI Organization)'
+store(&KEYBOARDVERSION) '1.1.0'
+store(&TARGETS) 'windows macosx linux web'
+store(&VISUALKEYBOARD) 'bdai_deodhai_inscript.kvks'
+store(&BITMAP) 'bdai_deodhai_inscript.ico'
+
+begin Unicode > use(main)
+
+group(main) using keys
+
+c Double Shift+. (>>) -> double danda ॥
+U+0964 + '>' > U+0965
+
+c Number Row
++ '`' > U+094A
++ '~' > U+0912
++ '!' > U+090D
++ '@' > U+0945
++ '#' > U+094D U+0930
++ '$' > U+0930 U+094D
++ '%' > U+091C U+094D U+091E
++ '^' > U+0924 U+094D U+0930
++ '&' > U+0915 U+094D U+0937
++ '*' > U+0936 U+094D U+0930
++ '_' > U+0903
++ '=' > U+0943
++ '+' > U+090B
+
+c Top Row (Q..P, [ ] \)
++ 'q' > U+094C
++ 'Q' > U+0914
++ 'w' > U+0948
++ 'W' > U+0910
++ 'e' > U+093E
++ 'E' > U+0906
++ 'r' > U+0940
++ 'R' > U+0908
++ 't' > U+0942
++ 'T' > U+090A
++ 'y' > U+092C
++ 'Y' > U+092D
++ 'u' > U+0939
++ 'U' > U+0919
++ 'i' > U+0917
++ 'I' > U+0918
++ 'o' > U+0926
++ 'O' > U+0927
++ 'p' > U+091C
++ 'P' > U+091D
++ '[' > U+0921
++ '{' > U+0922
++ ']' > U+093C
++ '}' > U+091E
++ '\' > U+0949
++ '|' > U+0911
+
+c Home Row (A..L, ; ')
++ 'a' > U+094B
++ 'A' > U+0913
++ 's' > U+0947
++ 'S' > U+090F
++ 'd' > U+094D
++ 'D' > U+0905
++ 'f' > U+093F
++ 'F' > U+0907
++ 'g' > U+0941
++ 'G' > U+0909
++ 'h' > U+092A
++ 'H' > U+092B
++ 'j' > U+0930
++ 'J' > U+0931
++ 'k' > U+0915
++ 'K' > U+0916
++ 'l' > U+0924
++ 'L' > U+0925
++ ';' > U+091A
++ ':' > U+091B
++ "'" > U+091F
++ '"' > U+0920
+
+c Bottom Row (Z..M, , . /)
++ 'z' > U+0946
++ 'Z' > U+090E
++ 'x' > U+0902
++ 'X' > U+0901
++ 'c' > U+092E
++ 'C' > U+0923
++ 'v' > U+0928
++ 'V' > U+0929
++ 'b' > U+0935
++ 'B' > U+0934
++ 'n' > U+0932
++ 'N' > U+0933
++ 'm' > U+0938
++ 'M' > U+0936
++ '<' > U+0937
++ '>' > U+0964
++ '/' > U+092F
++ '?' > U+095F
+
+c Right-Alt + ' -> Bodo tone apostrophe (बर')
++ [RALT K_QUOTE] > "'"

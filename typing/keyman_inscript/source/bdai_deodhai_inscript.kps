@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package>
+  <System><KeymanDeveloperVersion>18.0.0.0</KeymanDeveloperVersion><FileVersion>7.0</FileVersion></System>
+  <Options><ExecuteProgram></ExecuteProgram><ReadMeFile>readme.htm</ReadMeFile><WelcomeFile>welcome.htm</WelcomeFile></Options>
+  <StartMenu><Folder>Deodhai BDAI INSCRIPT</Folder><Items/></StartMenu>
+  <Info>
+    <Name URL="">Deodhai BDAI INSCRIPT</Name>
+    <Copyright URL="">Copyright (c) 2027 Bodo Digital Archive Initiative (BDAI Organization)</Copyright>
+    <Author URL="">Anjay Daimary</Author>
+    <Version URL="">1.1.0</Version>
+    <Description>100% Standard Devanagari INSCRIPT keyboard (a=ो A=ओ, b=व, e=ा E=आ) for Ancient Bodo Deodhai Script v1.0, bundling DeodhaiBDAI-Regular.ttf.</Description>
+  </Info>
+  <Files>
+    <File><Name>..\build\bdai_deodhai_inscript.kmx</Name><Description>Keyboard Deodhai BDAI INSCRIPT</Description><CopyLocation>0</CopyLocation><FileType>.kmx</FileType></File>
+    <File><Name>..\build\bdai_deodhai_inscript.kvk</Name><Description>On-Screen Keyboard</Description><CopyLocation>0</CopyLocation><FileType>.kvk</FileType></File>
+    <File><Name>..\build\bdai_deodhai_inscript.js</Name><Description>Web Keyboard</Description><CopyLocation>0</CopyLocation><FileType>.js</FileType></File>
+    <File><Name>DeodhaiBDAI-Regular.ttf</Name><Description>Deodhai BDAI v1.0 Devanagari Font</Description><CopyLocation>0</CopyLocation><FileType>.ttf</FileType></File>
+    <File><Name>welcome.htm</Name><Description>Welcome Guide</Description><CopyLocation>0</CopyLocation><FileType>.htm</FileType></File>
+    <File><Name>readme.htm</Name><Description>Readme</Description><CopyLocation>0</CopyLocation><FileType>.htm</FileType></File>
+  </Files>
+  <Keyboards>
+    <Keyboard>
+      <Name>Deodhai BDAI INSCRIPT</Name>
+      <ID>bdai_deodhai_inscript</ID>
+      <Version>1.1.0</Version>
+      <OSKFont>DeodhaiBDAI-Regular.ttf</OSKFont>
+      <DisplayFont>DeodhaiBDAI-Regular.ttf</DisplayFont>
+      <Languages><Language ID="brx-Deva">Bodo (Deodhai BDAI INSCRIPT)</Language></Languages>
+    </Keyboard>
+  </Keyboards>
+  <Strings/>
+</Package>
