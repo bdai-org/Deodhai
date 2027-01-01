@@ -11,6 +11,8 @@ Official digital font family, Indic OpenType (`dev2`/`deva`) shaping engine, Win
 
 Reconstructed and engineered by **Anjay Daimary** from the historical Deodhai script documentation collected by **Kalaguru Bishnu Prasad Rabha**.
 
+**Full History & Official Web Documentation:** [`https://bdai-org.github.io/Deodhai/web/deodhai.html`](https://bdai-org.github.io/Deodhai/web/deodhai.html)
+
 ---
 
 ## Visual Proof Sheet (`v1.0.0` — 100% Devanagari Standard)
@@ -164,7 +166,10 @@ Deodhai/
 │   ├── keyman_inscript/
 │   ├── keyman_phonetic/
 │   └── python_ime/
+├── robots.txt
+├── sitemap.xml
 └── web/
+    ├── deodhai.html              # Full history (Ancient to 2027) & SEO/JSON-LD documentation
     ├── inscript-tester.html
     └── specimen.html
 ```

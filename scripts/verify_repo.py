@@ -116,7 +116,7 @@ def verify_json_and_xml() -> None:
 
 
 def verify_web_and_docs() -> None:
-    for html_name in ("specimen.html", "inscript-tester.html"):
+    for html_name in ("deodhai.html", "specimen.html", "inscript-tester.html"):
         hp = ROOT / "web" / html_name
         assert hp.is_file(), f"Missing web file: {hp}"
         txt = hp.read_text(encoding="utf-8")
@@ -131,7 +131,9 @@ def verify_web_and_docs() -> None:
     for dp in required_docs:
         assert dp.is_file() and dp.stat().st_size > 1024, f"Missing or empty doc asset: {dp}"
 
-    print(f"[PASS] Web testers & {len(required_docs)} archival/social assets verified.")
+    assert (ROOT / "robots.txt").is_file(), "Missing robots.txt"
+    ET.parse(ROOT / "sitemap.xml")
+    print(f"[PASS] Web docs (deodhai.html/specimen/tester), robots.txt, sitemap.xml & {len(required_docs)} archival assets verified.")
 
 
 def main() -> int:
